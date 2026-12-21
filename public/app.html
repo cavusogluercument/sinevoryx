@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1423"><meta name="description" content="Sinevoryx — özgün film ve dizi keşif platformu.">
+<title>SINEVORYX — Sinema seninle.</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Ana menü">
+    <a href="#home" class="brand" data-nav="home"><span class="brand-icon"><i></i><b></b></span><span>SINEV<span class="brand-accent">ORYX</span><small>STORIES WITHOUT LIMITS</small></span></a>
+    <nav id="nav" class="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="membership"><span class="membership-icon">◈</span><strong id="planName">Keşfet · Demo</strong><small id="syncStatus" data-state="connecting">Bağlanıyor…</small></div>
+      <button id="profileBtn" class="profile-switch" type="button"><span id="avatar" class="avatar">E</span><span><strong id="profileName">Ercüment</strong><small>İzleyici profili</small></span><span class="chev">⌄</span></button>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="menuBtn" aria-label="Menüyü aç">☰</button>
+      <div class="breadcrumb"><span>Keşfet</span><span class="sep">/</span><strong id="currentPage">Ana sayfa</strong></div>
+      <form id="searchForm" class="search"><span>⌕</span><input id="searchInput" aria-label="Film veya dizi ara" placeholder="Film, dizi veya tür ara…" autocomplete="off"><kbd>Ctrl K</kbd></form>
+      <button id="headerProfile" class="mini-avatar" title="Profil seç" aria-label="Profil seç">E</button>
+    </header>
+    <div id="view" class="view" aria-live="polite"></div>
+    <footer class="footer">SINEVORYX © 2026 · v0.3 <span>·</span> Özgün konsept ve demo içerikler <span>·</span> <button data-nav="about" class="plain">Hakkında</button></footer>
+  </main>
+</div>
+<div class="overlay hidden" id="modal" role="dialog" aria-modal="true" aria-label="İçerik detayları"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+<template id="cardTemplate"><article class="movie-card"></article></template>
+<script src="vendor/hls.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

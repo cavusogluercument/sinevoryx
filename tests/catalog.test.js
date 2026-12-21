@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,getTitle,searchTitles,filterTitles,toggleEntry,safePercent} from '../public/catalog.js';
+test('catalog has nine unique and complete fictional entries',()=>{assert.equal(catalog.length,9);assert.equal(new Set(catalog.map(x=>x.id)).size,9);catalog.forEach(t=>assert.ok(t.title&&t.description&&Number.isInteger(t.tile)&&t.rating>0))});
+test('search matches Turkish title and genre',()=>{assert.equal(searchTitles('SON IŞIK')[0].id,'last-light');assert.equal(searchTitles('bilim kurgu')[0].id,'red-horizon');assert.deepEqual(searchTitles('xyzq'),[])});
+test('film, series and documentaries are properly separated',()=>{assert.equal(filterTitles('films').length,4);assert.equal(filterTitles('series').length,3);assert.equal(filterTitles('docs').length,2)});
+test('new releases are 2026 and rating sorted',()=>{const items=filterTitles('new');assert.ok(items.every(t=>t.year===2026));assert.ok(items.every((t,i)=>i===0||t.rating<=items[i-1].rating))});
+test('watchlist toggles without mutating existing list',()=>{const a=['forest'];const b=toggleEntry(a,'north');assert.deepEqual(b,['forest','north']);assert.deepEqual(a,['forest']);assert.deepEqual(toggleEntry(b,'forest'),['north'])});
+test('progress is bounded and handles invalid duration',()=>{assert.equal(safePercent(3,9),33);assert.equal(safePercent(12,9),100);assert.equal(safePercent(-1,9),0);assert.equal(safePercent(1,0),0)});
+test('title lookup returns correctly',()=>{assert.equal(getTitle('ocean').title,'Mavi Ötesi');assert.equal(getTitle('not-found'),undefined)});

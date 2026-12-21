@@ -1,0 +1,3 @@
+import {env} from "cloudflare:workers";
+export const dynamic="force-dynamic";
+export async function GET(){let database=false,mediaDatabase=false,mediaStorage=false;try{if(env.DB){await env.DB.prepare("SELECT 1 FROM viewer_preferences LIMIT 1").all();database=true;await env.DB.prepare("SELECT 1 FROM media_items LIMIT 1").all();mediaDatabase=true}}catch{}try{if(env.BUCKET){await env.BUCKET.list({limit:1});mediaStorage=true}}catch{}return Response.json({service:"sinevoryx",version:"0.3.0",database,mediaDatabase,mediaStorage},{status:database&&mediaDatabase&&mediaStorage?200:503,headers:{"Cache-Control":"no-store"}})}
